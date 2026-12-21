@@ -5,13 +5,16 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, plot_tree
 from sklearn.metrics import accuracy_score
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+df = pd.read_excel(BASE_DIR / "Raisin_Dataset" / "Raisin_Dataset.xlsx")
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
 
-# ---- Load data ----
 # Colab (file already uploaded to the Files panel) or VS Code (file in same folder):
-df = pd.read_excel("Raisin_Dataset.xlsx")
+df = pd.read_excel("Raisin_Dataset/Raisin_Dataset.xlsx")
 # Colab upload prompt instead:
 # from google.colab import files
 # up = files.upload(); df = pd.read_excel(list(up.keys())[0])
